@@ -1,0 +1,153 @@
+{% extends 'template.html' %}
+{% block title %}Rezervacije{% endblock %}
+{% block content %}
+    <main>
+        <div class="reservations-container">
+            <div class="reservations-header">
+                <h2>Rezervacija Termina</h2>
+                <p>Rezervišite svoj termin za igru tenisa</p>
+            </div>
+
+            <div class="reservations-content">
+                <!-- Calendar Navigation -->
+                <div class="calendar-navigation">
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="month" value="{{ current_month }}">
+                        <input type="hidden" name="year" value="{{ current_year }}">
+                         <button id="prevMonth" class="btn btn-secondary" type="submit" name="prev" {% if prev_disabled %}disabled{% endif %}>
+
+                            <span>&lt;</span> Prethodni mesec
+                        </button>
+                    </form>
+
+                    <h3 id="currentMonth">{{ month_name }} {{ current_year }}</h3>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="month" value="{{ current_month }}">
+                        <input type="hidden" name="year" value="{{ current_year }}">
+                         <button id="nextMonth" class="btn btn-secondary" type="submit" name="next">
+                            Sledeći mesec <span>&gt;</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="calendar-grid">
+
+                    <div class="calendar-header">Pon</div>
+                    <div class="calendar-header">Uto</div>
+                    <div class="calendar-header">Sre</div>
+                    <div class="calendar-header">Čet</div>
+                    <div class="calendar-header">Pet</div>
+                    <div class="calendar-header">Sub</div>
+                    <div class="calendar-header">Ned</div>
+
+                    {% for day in days %}
+                         {% if not day.is_current_month or not day.has_slots %}
+                             <a
+                           style="text-decoration: none; color: #333">
+                            <div class="calendar-day
+                                        {% if not day.is_current_month or not day.has_slots %}other-month{% endif %}
+                                        {% if day.is_today %}today{% endif %}
+                                        {% if day.has_reservation %}has-reservations{% endif %}"
+                                        >
+                                <div class="day-number">{{ day.date.day }}</div>
+                            </div>
+                        </a>
+                         {% else %}
+                             <a href="?day={{ day.date|date:'Y-m-d' }}&month={{ current_month }}&year={{ current_year }}"
+                               style="text-decoration: none; color: #333">
+                                <div class="calendar-day
+                                            {% if not day.is_current_month or not day.has_slots %}other-month{% endif %}
+                                            {% if day.is_today %}today{% endif %}
+                                            {% if day.has_reservation %}has-reservations{% endif %}"
+                                            >
+                                    <div class="day-number">{{ day.date.day }}</div>
+                                </div>
+                            </a>
+                         {% endif %}
+
+                    {% endfor %}
+                </div>
+
+                <!-- Time Slots for Selected Date -->
+                {% if selected_day %}
+                    <div class="time-slots-section" id="timeSlotsSection" style="display: block;">
+                        <h3 id="selectedDateTitle">Termini za: {{ selected_day }}</h3>
+                        <div class="time-slots-grid" id="timeSlotsGrid">
+                            {% for slot in time_slots %}
+                                <form method="post" style="display:inline;">
+                                    {% csrf_token %}
+{#                                    <input type="hidden" name="date" value="{{ selected_day }}">#}
+                                    <input type="hidden" name="date" value="{{ selected_day|date:'Y-m-d' }}">
+                                    <input type="hidden" name="hour" value="{{ slot.hour }}">
+                                    <button type="submit"
+                                            name="confirm_slot"
+                                            {% if not slot.available %}disabled{% endif %}
+                                            class="time-slot {% if slot.available %}available{% elif slot.status == 'Moja rezervacija' %}my-booking{% else %}booked{% endif %}">
+                                        {{ slot.hour }}:00 - {{ slot.status }}
+                                    </button>
+                                </form>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- My Reservations -->
+                <div class="my-reservations-section">
+                    <h3>Moje Rezervacije</h3>
+                    <div id="myReservations" class="my-reservations-list">
+                         {% if user_reservations %}
+                            {% for reservation in user_reservations %}
+                                <div class="reservation-item">
+                                    <div class="reservation-info">
+                                        <div class="reservation-date">
+                                            {{ reservation.datum|date:"j. F Y" }}
+                                        </div>
+                                        <div class="reservation-time">
+                                            {{ reservation.vreme }}:00
+                                        </div>
+                                    </div>
+                                    <form method="post" style="display:inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="cancel_reservation" value="{{ reservation.idTer }}">
+                                        <button class="cancel-reservation-btn" type="submit">
+                                            Otkaži
+                                        </button>
+                                    </form>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p style="text-align: center; color: #6b7280; font-style: italic;">
+                                Nemate aktivnih rezervacija.
+                            </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    {% if show_modal and modal_slot %}
+        <div id="reservationModal" class="modal" style="display: block;">
+            <div class="modal-content">
+                <h3>Potvrdi Rezervaciju</h3>
+                <div class="reservation-details">
+                    <p><strong>Datum:</strong> {{ modal_slot.date|date:"j F Y" }}</p>
+                    <p><strong>Termin:</strong> {{ modal_slot.hour }}:00</p>
+                    <p><strong>Trajanje:</strong> 1 sat</p>
+                </div>
+                <div class="modal-actions">
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="hour" value="{{ modal_slot.hour }}">
+                        <input type="hidden" name="date" value="{{ modal_slot.date|date:'Y-m-d' }}">
+                        <button type="submit"  id="confirmReservation" name="final_confirm" class="btn btn-primary">Potvrdi Rezervaciju</button>
+                        <button type="submit" id="cancelReservation" class="btn btn-secondary">Otkaži</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

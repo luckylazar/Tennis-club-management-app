@@ -1,0 +1,57 @@
+{% extends 'template.html' %}
+{% block title %}Liga{% endblock %}
+{% block content %}
+        <main>
+        <div class="league-page-container">
+            <div class="league-header">
+                <h1>Aktivna liga</h1>
+                <p>Prijavite se za ligu i pratite rang listu učesnika</p>
+            </div>
+
+            <div class="league-card">
+                <div class="league-actions">
+                    {% if request.user.is_authenticated %}
+                        <form method="post" action="">
+                        {% csrf_token %}
+                         <button type="submit" id="joinLeagueBtn" class="btn btn-primary">Prijavi se u ligu</button>
+                            {% if messages %}
+                                <ul>
+                                    {% for message in messages %}
+                                        <li class="{{ message.tags }}">{{ message }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </form>
+
+                    {% endif %}
+                    <span id="leagueActiveBadge" class="badge" style="display:none;"></span>
+                </div>
+                <h3 style="margin-top:1rem; color:#1e40af;">Rang lista</h3>
+                <div style="overflow-x:auto;">
+                    <table class="table" id="leagueTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Igrač</th>
+                                <th>Mečevi (trenutna liga)</th>
+                                <th>Pobede</th>
+                                <th>Porazi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leagueTableBody">
+                            {% for igrac in igraci %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td><a href="{% url 'player_statistics' igrac.pk %}" style="text-decoration: none; color: #1d4ed8">{{ igrac.first_name }} {{ igrac.last_name }}</a></td>
+                                    <td>{{igrac.mecevi}}</td>
+                                    <td>{{igrac.pobede}}</td>
+                                    <td>{{igrac.porazi}}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

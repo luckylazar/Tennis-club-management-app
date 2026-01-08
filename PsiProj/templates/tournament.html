@@ -1,0 +1,349 @@
+{% extends 'template.html' %}
+{% block title %}Turnir{% endblock %}
+{% block content %}
+
+        <main>
+        <div class="tournament-page-container">
+
+            {% if aktivan %}
+            <div class="tournament-header">
+                <h1>Aktivan turnir</h1>
+                <p>Pregled i prijava na trenutno aktivan turnir</p>
+            </div>
+            <div class="tournament-content">
+                <div id="tournamentInfo" class="tournament-info">
+
+                    <div class="tournament-details" id="tournamentDetails">
+                        <div class="tournament-card">
+                            <h2 id="tournamentName">{{ naziv }}</h2>
+                            <div class="tournament-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Broj prijavljenih:</span>
+                                    <span class="stat-value" id="registeredPlayers">{{ brojUcesnika }}</span>
+                                    <span class="stat-max">/16</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Status:</span>
+                                    <span class="stat-value" id="tournamentStatusText">Aktivan</span>
+                                </div>
+                            </div>
+
+                            <div class="tournament-actions">
+                            {% if request.user.is_authenticated %}
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" id="registerForTournamentBtn" class="btn btn-primary">
+                                        Prijavi se na turnir
+                                    </button>
+                                </form>
+                            {% endif %}
+                                {% if messages %}
+                                    <ul>
+                                        {% for message in messages %}
+                                            <li class="{{ message.tags }}">{{ message }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="no-tournament" id="noTournament" style="display: none;">
+                        <div class="no-tournament-card">
+                            <h3>Trenutno nema aktivan turnir</h3>
+                            <p>Admin može kreirati novi turnir kada bude potrebno.</p>
+                            <div class="no-tournament-actions">
+                                <a href="index.html" class="btn btn-secondary">Vrati se na početnu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="tournament-header">
+                <h1>Turnir nije aktivan</h1>
+            </div>
+                <h2>Rezultati prethodnog turnira:</h2>
+            {% endif %}
+            <section id="bracket-grid">
+                <div class="grid">
+                    <!-- PRVA KOLONA -->
+                    <div class="match" style="grid-column: 1; grid-row: 1;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.0.idK1.first_name }} {{ mecevi.0.idK1.last_name }}</span>
+                        <div class="scores"><span>{% if mecevi.0.set11 %}{{ mecevi.0.set11 }}{% else %}-{% endif %}</span><span>{% if mecevi.0.set21 %}{{ mecevi.0.set21 }}{% else %}-{% endif %}</span><span>{% if mecevi.0.set31 %}{{ mecevi.0.set31 }}{% else %}-{% endif %}</span></div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.0.idK2.first_name }} {{ mecevi.0.idK2.last_name }}</span>
+                        <div class="scores"><span>{% if mecevi.0.set12 %}{{ mecevi.0.set12 }}{% else %}-{% endif %}</span><span>{% if mecevi.0.set22 %}{{ mecevi.0.set22 }}{% else %}-{% endif %}</span><span>{% if mecevi.0.set32 %}{{ mecevi.0.set32 }}{% else %}-{% endif %}</span></div>
+                    </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 1; grid-row: 3;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.1.idK1.first_name }} {{ mecevi.1.idK1.last_name }}</span>
+                        <div class="scores"><span>{% if mecevi.1.set11 %}{{ mecevi.1.set11 }}{% else %}-{% endif %}</span><span>{% if mecevi.1.set21 %}{{ mecevi.1.set21 }}{% else %}-{% endif %}</span><span>{% if mecevi.1.set31 %}{{ mecevi.1.set31 }}{% else %}-{% endif %}</span></div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.1.idK2.first_name }} {{ mecevi.1.idK2.last_name }}</span>
+                        <div class="scores"><span>{% if mecevi.1.set12 %}{{ mecevi.1.set12 }}{% else %}-{% endif %}</span><span>{% if mecevi.1.set22 %}{{ mecevi.1.set22 }}{% else %}-{% endif %}</span><span>{% if mecevi.1.set32 %}{{ mecevi.1.set32 }}{% else %}-{% endif %}</span></div>
+                    </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 1; grid-row: 5;">
+                        <div class="player">
+                            <span class="name">{{ mecevi.2.idK1.first_name }} {{ mecevi.2.idK1.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.2.set11 %}{{ mecevi.2.set11 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.2.set21 %}{{ mecevi.2.set21 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.2.set31 %}{{ mecevi.2.set31 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="player">
+                            <span class="name">{{ mecevi.2.idK2.first_name }} {{ mecevi.2.idK2.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.2.set12 %}{{ mecevi.2.set12 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.2.set22 %}{{ mecevi.2.set22 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.2.set32 %}{{ mecevi.2.set32 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 1; grid-row: 7;">
+                        <div class="player">
+                            <span class="name">{{ mecevi.3.idK1.first_name }} {{ mecevi.3.idK1.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.3.set11 %}{{ mecevi.3.set11 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.3.set21 %}{{ mecevi.3.set21 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.3.set31 %}{{ mecevi.3.set31 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="player">
+                            <span class="name">{{ mecevi.3.idK2.first_name }} {{ mecevi.3.idK2.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.3.set12 %}{{ mecevi.3.set12 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.3.set22 %}{{ mecevi.3.set22 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.3.set32 %}{{ mecevi.3.set32 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POSLEDNJA KOLONA -->
+                    <div class="match" style="grid-column: 7; grid-row: 1;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.4.idK1.first_name }} {{ mecevi.4.idK1.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.4.set11 %}{{ mecevi.4.set11 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.4.set21 %}{{ mecevi.4.set21 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.4.set31 %}{{ mecevi.4.set31 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.4.idK2.first_name }} {{ mecevi.4.idK2.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.4.set12 %}{{ mecevi.4.set12 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.4.set22 %}{{ mecevi.4.set22 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.4.set32 %}{{ mecevi.4.set32 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+
+                    </div>
+
+                    <div class="match" style="grid-column: 7; grid-row: 3;">
+                        <div class="player">
+                            <span class="name">{{ mecevi.5.idK1.first_name }} {{ mecevi.5.idK1.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.5.set11 %}{{ mecevi.5.set11 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.5.set21 %}{{ mecevi.5.set21 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.5.set31 %}{{ mecevi.5.set31 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="player">
+                            <span class="name">{{ mecevi.5.idK2.first_name }} {{ mecevi.5.idK2.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.5.set12 %}{{ mecevi.5.set12 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.5.set22 %}{{ mecevi.5.set22 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.5.set32 %}{{ mecevi.5.set32 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 7; grid-row: 5;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.6.idK1.first_name }} {{ mecevi.6.idK1.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.6.set11 %}{{ mecevi.6.set11 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.6.set21 %}{{ mecevi.6.set21 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.6.set31 %}{{ mecevi.6.set31 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.6.idK2.first_name }} {{ mecevi.6.idK2.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.6.set12 %}{{ mecevi.6.set12 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.6.set22 %}{{ mecevi.6.set22 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.6.set32 %}{{ mecevi.6.set32 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 7; grid-row: 7;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.7.idK1.first_name }} {{ mecevi.7.idK1.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.7.set11 %}{{ mecevi.7.set11 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.7.set21 %}{{ mecevi.7.set21 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.7.set31 %}{{ mecevi.7.set31 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.7.idK2.first_name }} {{ mecevi.7.idK2.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.7.set12 %}{{ mecevi.7.set12 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.7.set22 %}{{ mecevi.7.set22 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.7.set32 %}{{ mecevi.7.set32 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- KOLONE IZMEDJU -->
+                    <div class="match" style="grid-column: 2; grid-row: 2;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.8.idK1.first_name }} {{ mecevi.8.idK1.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.8.set11 %}{{ mecevi.8.set11 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.8.set21 %}{{ mecevi.8.set21 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.8.set31 %}{{ mecevi.8.set31 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.8.idK2.first_name }} {{ mecevi.8.idK2.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.8.set12 %}{{ mecevi.8.set12 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.8.set22 %}{{ mecevi.8.set22 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.8.set32 %}{{ mecevi.8.set32 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 2; grid-row: 6;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.9.idK1.first_name }} {{ mecevi.9.idK1.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.9.set11 %}{{ mecevi.9.set11 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.9.set21 %}{{ mecevi.9.set21 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.9.set31 %}{{ mecevi.9.set31 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.9.idK2.first_name }} {{ mecevi.9.idK2.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.9.set12 %}{{ mecevi.9.set12 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.9.set22 %}{{ mecevi.9.set22 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.9.set32 %}{{ mecevi.9.set32 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 3; grid-row: 4;">
+                        <div class="player">
+                            <span class="name">{{ mecevi.12.idK1.first_name }} {{ mecevi.12.idK1.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.12.set11 %}{{ mecevi.12.set11 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.12.set21 %}{{ mecevi.12.set21 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.12.set31 %}{{ mecevi.12.set31 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="player">
+                            <span class="name">{{ mecevi.12.idK2.first_name }} {{ mecevi.12.idK2.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.12.set12 %}{{ mecevi.12.set12 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.12.set22 %}{{ mecevi.12.set22 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.12.set32 %}{{ mecevi.12.set32 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 4; grid-row: 4;">
+                        <div class="player">
+                            <span class="name">{{ mecevi.14.idK1.first_name }} {{ mecevi.14.idK1.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.14.set11 %}{{ mecevi.14.set11 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.14.set21 %}{{ mecevi.14.set21 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.14.set31 %}{{ mecevi.14.set31 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="player">
+                            <span class="name">{{ mecevi.14.idK2.first_name }} {{ mecevi.14.idK2.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.14.set12 %}{{ mecevi.14.set12 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.14.set22 %}{{ mecevi.14.set22 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.14.set32 %}{{ mecevi.14.set32 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 5; grid-row: 4;">
+                        <div class="player">
+                            <span class="name">{{ mecevi.13.idK1.first_name }} {{ mecevi.13.idK1.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.13.set11 %}{{ mecevi.13.set11 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.13.set21 %}{{ mecevi.13.set21 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.13.set31 %}{{ mecevi.13.set31 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="player">
+                            <span class="name">{{ mecevi.13.idK2.first_name }} {{ mecevi.13.idK2.last_name }}</span>
+                            <div class="scores">
+                                <span>{% if mecevi.13.set12 %}{{ mecevi.13.set12 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.13.set22 %}{{ mecevi.13.set22 }}{% else %}-{% endif %}</span>
+                                <span>{% if mecevi.13.set32 %}{{ mecevi.13.set32 }}{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 6; grid-row: 2;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.10.idK1.first_name }} {{ mecevi.10.idK1.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.10.set11 %}{{ mecevi.10.set11 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.10.set21 %}{{ mecevi.10.set21 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.10.set31 %}{{ mecevi.10.set31 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.10.idK2.first_name }} {{ mecevi.10.idK2.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.10.set12 %}{{ mecevi.10.set12 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.10.set22 %}{{ mecevi.10.set22 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.10.set32 %}{{ mecevi.10.set32 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="match" style="grid-column: 6; grid-row: 6;">
+                    <div class="player">
+                        <span class="name">{{ mecevi.11.idK1.first_name }} {{ mecevi.11.idK1.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.11.set11 %}{{ mecevi.11.set11 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.11.set21 %}{{ mecevi.11.set21 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.11.set31 %}{{ mecevi.11.set31 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="player">
+                        <span class="name">{{ mecevi.11.idK2.first_name }} {{ mecevi.11.idK2.last_name }}</span>
+                        <div class="scores">
+                            <span>{% if mecevi.11.set12 %}{{ mecevi.11.set12 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.11.set22 %}{{ mecevi.11.set22 }}{% else %}-{% endif %}</span>
+                            <span>{% if mecevi.11.set32 %}{{ mecevi.11.set32 }}{% else %}-{% endif %}</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </section>
+
+
+        </div>
+    </main>
+
+{% endblock %}

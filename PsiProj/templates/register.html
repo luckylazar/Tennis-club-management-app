@@ -1,0 +1,74 @@
+{% extends 'template.html' %}
+{% block title %}Registracija{% endblock %}
+{% block content %}
+     <main>
+        <div class="form-container">
+            <div class="form-card">
+                <h2>Registracija</h2>
+{#                    <form method="post" action="">#}
+{#                        {% csrf_token %}#}
+{#                        {{ form.as_p }}#}
+{#                        <input type="submit" value="Registruj se" class="btn btn-primary">#}
+{#                    </form>#}
+                    <form method="post">
+                        {% csrf_token %}
+
+
+                        <div class="form-group">
+                            <label for="{{ form.first_name.id_for_label }}">Ime</label>
+                            {{ form.first_name }}
+                            {% for error in form.first_name.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.last_name.id_for_label }}">Prezime</label>
+                            {{ form.last_name }}
+                            {% for error in form.last_name.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.email.id_for_label }}">Email adresa</label>
+                            {{ form.email }}
+                            {% for error in form.email.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.password1.id_for_label }}">Lozinka</label>
+                            {{ form.password1 }}
+                            {% for error in form.password1.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.password2.id_for_label }}">Potvrdi lozinku</label>
+                            {{ form.password2 }}
+                            {% for error in form.password2.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                         {% if form.non_field_errors %}
+                            <div class="error">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <input type="submit" value="Registruj se" class="btn btn-primary">
+                    </form>
+
+                <div class="form-footer">
+{#                    <p><a href="{% url 'forgot-password' %}">Zaboravili ste lozinku?</a></p>#}
+                    <p>Imate nalog? <a href="{% url 'login' %}">Prijavite se</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'template.html' %}
+{% block title %}Liga{% endblock %}
+{% block content %}
+        <main>
+        <div class="league-page-container">
+            <div class="league-header">
+                <h1>{{ korisnik.first_name }} {{ korisnik.last_name }}</h1>
+{#                <p>Prijavite se za ligu i pratite rang listu učesnika</p>#}
+            </div>
+
+            <div class="league-card">
+                <h3 style="margin-top:1rem; color:#1e40af;">Statistika</h3>
+                <div style="overflow-x:auto;">
+                    <table class="table" id="leagueTable">
+                        <thead>
+                            <tr>
+                                <th>Mečevi</th>
+                                <th>Pobede</th>
+                                <th>Porazi</th>
+                                <th>Mečevi (trenutna liga)</th>
+                                <th>Pobede (trenutna liga)</th>
+                                <th>Porazi (trenutna liga)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leagueTableBody">
+                            <tr>
+                                <td>{{korisnik.mecevi_ikada}}</td>
+                                <td>{{korisnik.pobede_ikada}}</td>
+                                <td>{{korisnik.porazi_ikada}}</td>
+                                <td>{{korisnik.mecevi}}</td>
+                                <td>{{korisnik.pobede}}</td>
+                                <td>{{korisnik.porazi}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

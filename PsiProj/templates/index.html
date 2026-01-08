@@ -1,0 +1,41 @@
+{% extends 'template.html' %}
+{% block title %}Index{% endblock %}
+{% block content %}
+        <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Dobrodošli u Tennis Club</h1>
+                <p>Vaš domaćin za tenis, druženje i takmičenje</p>
+
+            </div>
+        </section>
+
+        <section class="tournament-preview">
+            <div class="container">
+                <h2>Turnir</h2>
+                <p>Pogledajte aktuelni turnir i prijavite se na igru</p>
+                <div class="tournament-preview-actions">
+{#                    <a href="{% url 'tournament' %}" class="btn btn-primary">Pogledaj turnir</a>#}
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Zašto Tennis Club?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Profesionalni Tereni</h3>
+                    <p>Iskusite igru na najkvalitetnijim terenima</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Iskusni Treneri</h3>
+                    <p>Naučite od najboljih teniskih instruktora</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Druženje</h3>
+                    <p>Upoznajte ljubitelje tenisa i stvarajte prijateljstva</p>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}
